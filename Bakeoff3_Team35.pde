@@ -18,6 +18,9 @@ final float sizeOfInputArea = DPIofYourDeviceScreen*1; //aka, 1.0 inches square!
 PImage watch;
 PImage finger;
 
+int baseIndex=0;
+char[] letterArray = {};
+
 //Variables for my silly implementation. You can delete this:
 char currentLetter = 'a';
 
