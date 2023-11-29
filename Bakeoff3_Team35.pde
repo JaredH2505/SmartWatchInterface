@@ -20,7 +20,10 @@ PImage finger;
 
 
 int baseIndex=0;
-char[] letterArray = {};
+
+char[] lettersByFreq = { 'e','t','a','o','i','n','s','h','r','d','l','c','u','m','w','f','g','y','p','b','v','k','j','x','q','z'};
+char[] lettersByAlph = { 'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z'};
+char[] letterArray = lettersByFreq;
 
 //Variables for my silly implementation. You can delete this:
 char currentLetter = 'a';
