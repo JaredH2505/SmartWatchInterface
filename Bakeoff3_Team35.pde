@@ -18,6 +18,7 @@ final float sizeOfInputArea = DPIofYourDeviceScreen*1; //aka, 1.0 inches square!
 PImage watch;
 PImage finger;
 
+
 int baseIndex=0;
 char[] letterArray = {};
 
@@ -66,9 +67,13 @@ void draw()
   }
   
   drawWatch(); //draw watch background
+  
   fill(100);
   rect(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea, sizeOfInputArea); //input area should be 1" by 1"
   
+  
+
+
 
   if (startTime==0 & !mousePressed)
   {
@@ -106,6 +111,20 @@ void draw()
     textAlign(CENTER);
     fill(200);
     text("" + currentLetter, width/2, height/2-sizeOfInputArea/4); //draw current letter
+    
+    
+    
+    // space button
+    fill(0, 0, 255);
+    rect(width / 2 - sizeOfInputArea /2, height / 3 + sizeOfInputArea / 25, sizeOfInputArea / 4, sizeOfInputArea / 4); 
+     
+     
+    // delete button
+    fill(255, 255,0);
+    rect(width / 2 + sizeOfInputArea /3.75, height / 3 + sizeOfInputArea / 25, sizeOfInputArea / 4, sizeOfInputArea / 4); 
+
+    
+    
   }
  
  
@@ -137,11 +156,10 @@ void mousePressed()
 
   if (didMouseClick(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea, sizeOfInputArea/2)) //check if click occured in letter area
   {
-    if (currentLetter=='_') //if underscore, consider that a space bar
-      currentTyped+=" ";
-    else if (currentLetter=='`' & currentTyped.length()>0) //if `, treat that as a delete command
-      currentTyped = currentTyped.substring(0, currentTyped.length()-1);
-    else if (currentLetter!='`') //if not any of the above cases, add the current letter to the typed string
+        
+    // if (currentLetter=='`' & currentTyped.length()>0) //if `, treat that as a delete command
+      
+    //else if (currentLetter!='`') //if not any of the above cases, add the current letter to the typed string
       currentTyped+=currentLetter;
   }
 
@@ -150,6 +168,23 @@ void mousePressed()
   {
     nextTrial(); //if so, advance to next trial
   }
+  
+  // TODO : fix bug where letter gets added as well as a space, likely bounds of letter area issue as well.
+   
+  //space button implementation
+  if (didMouseClick(width / 2 - sizeOfInputArea /2, height / 3 + sizeOfInputArea / 25, sizeOfInputArea / 4, sizeOfInputArea / 4)){
+      currentTyped+=" ";
+  }
+  
+  //TODO : finish implementation of backspace button, currently not working. has to do with bounds of letter area??
+  
+  // backspace button implementation
+  if(didMouseClick(width / 2 + sizeOfInputArea /3.75, height / 3 + sizeOfInputArea / 25, sizeOfInputArea / 4, sizeOfInputArea / 4)){
+    currentTyped = currentTyped.substring(0, currentTyped.length()-1);
+    
+  }
+  
+  
 }
 
 
