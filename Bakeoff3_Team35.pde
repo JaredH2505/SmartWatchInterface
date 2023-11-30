@@ -227,15 +227,15 @@ void mousePressed()
   }
   if (didMouseClick(width/2-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/4+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4)) //check if click in green button
   {
-      currentLetter = letterArray[index+1];
+      currentLetter = letterArray[(index+1)%26];
   }
   if (didMouseClick(width/2-sizeOfInputArea/4, height/2+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4)) //check if click in yellow button
   {
-      currentLetter = letterArray[index+2];
+      currentLetter = letterArray[(index+2)%26];
   }
   if (didMouseClick(width/2-sizeOfInputArea/2+sizeOfInputArea/2, height/2+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4)) //check if click in cyan button
   {
-      currentLetter = letterArray[index+3];
+      currentLetter = letterArray[(index+3)%26];
   }
   
 }
