@@ -106,27 +106,28 @@ void draw()
     fill(255);
     text("NEXT > ", 650, 650); //draw next label
 
-    //example design draw code
-    fill(255, 0, 0); //red button
-    rect(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/2, sizeOfInputArea/2); //draw left red button
-    fill(0, 255, 0); //green button
-    rect(width/2-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/2, sizeOfInputArea/2); //draw right green button
+    //buttons
+    textAlign(RIGHT);
+    fill(255, 0, 0); //space button
+    rect(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2); //draw left red button
+    fill(200); //text color
+    text("SPACE", width/1.72-sizeOfInputArea/2, height/1.7-sizeOfInputArea/2+sizeOfInputArea/2); //space text
+    fill(0, 255, 0); //back button
+    rect(width/1.635-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2); //draw right green button
+    fill(200); //text color
+    text("BACK", width/1.52-sizeOfInputArea/2+sizeOfInputArea/2, height/1.7-sizeOfInputArea/2+sizeOfInputArea/2); //back text
+    fill(0, 0, 255); //shift left button
+    rect(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2);
+    fill(200); //text color
+    text("<", width/1.85-sizeOfInputArea/2, height/1.7-sizeOfInputArea/2); //shift left text
+    fill(255, 255,0); //shift right button
+    rect(width/1.635-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2);
+    fill(200); //text color
+    text(">", width/1.58-sizeOfInputArea/2+sizeOfInputArea/2, height/1.7-sizeOfInputArea/2); //shift left text
+
     textAlign(CENTER);
     fill(200);
     text("" + currentLetter, width/2, height/2-sizeOfInputArea/4); //draw current letter
-    
-    
-    
-    // space button
-    fill(0, 0, 255);
-    rect(width / 2 - sizeOfInputArea /2, height / 3 + sizeOfInputArea / 25, sizeOfInputArea / 4, sizeOfInputArea / 4); 
-     
-     
-    // delete button
-    fill(255, 255,0);
-    rect(width / 2 + sizeOfInputArea /3.75, height / 3 + sizeOfInputArea / 25, sizeOfInputArea / 4, sizeOfInputArea / 4); 
-
-    
     
   }
  
@@ -143,21 +144,21 @@ boolean didMouseClick(float x, float y, float w, float h) //simple function to d
 //my terrible implementation you can entirely replace
 void mousePressed()
 {
-  if (didMouseClick(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/2, sizeOfInputArea/2)) //check if click in left button
+  if (didMouseClick(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2)) //check if click in left button
   {
     currentLetter --;
     if (currentLetter<'_') //wrap around to z
       currentLetter = 'z';
   }
 
-  if (didMouseClick(width/2-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/2, sizeOfInputArea/2)) //check if click in right button
+  if (didMouseClick(width/1.635-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2)) //check if click in right button
   {
     currentLetter ++;
     if (currentLetter>'z') //wrap back to space (aka underscore)
       currentLetter = '_';
   }
 
-  if (didMouseClick(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea, sizeOfInputArea/2)) //check if click occured in letter area
+  if (didMouseClick(width/1.81-sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/1.455, sizeOfInputArea/2)) //check if click occured in letter area
   {
         
     // if (currentLetter=='`' & currentTyped.length()>0) //if `, treat that as a delete command
@@ -175,14 +176,14 @@ void mousePressed()
   // TODO : fix bug where letter gets added as well as a space, likely bounds of letter area issue as well.
    
   //space button implementation
-  if (didMouseClick(width / 2 - sizeOfInputArea /2, height / 3 + sizeOfInputArea / 25, sizeOfInputArea / 4, sizeOfInputArea / 4)){
+  if (didMouseClick(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2)){
       currentTyped+=" ";
   }
   
   //TODO : finish implementation of backspace button, currently not working. has to do with bounds of letter area??
   
   // backspace button implementation
-  if(didMouseClick(width / 2 + sizeOfInputArea /3.75, height / 3 + sizeOfInputArea / 25, sizeOfInputArea / 4, sizeOfInputArea / 4)){
+  if(didMouseClick(width/1.635-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2)){
     currentTyped = currentTyped.substring(0, currentTyped.length()-1);
     
   }
