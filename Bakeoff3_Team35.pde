@@ -173,18 +173,20 @@ void mousePressed()
     nextTrial(); //if so, advance to next trial
   }
   
-  // TODO : fix bug where letter gets added as well as a space, likely bounds of letter area issue as well.
    
   //space button implementation
   if (didMouseClick(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2)){
       currentTyped+=" ";
   }
   
-  //TODO : finish implementation of backspace button, currently not working. has to do with bounds of letter area??
   
   // backspace button implementation
   if(didMouseClick(width/1.635-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2)){
-    currentTyped = currentTyped.substring(0, currentTyped.length()-1);
+    if(currentTyped.length() == 0){
+    }
+    else{
+      currentTyped = currentTyped.substring(0, currentTyped.length()-1);
+    }
     
   }
   
