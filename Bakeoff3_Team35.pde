@@ -23,10 +23,11 @@ int baseIndex=0;
 
 char[] lettersByFreq = { 'e','t','a','o','i','n','s','h','r','d','l','c','u','m','w','f','g','y','p','b','v','k','j','x','q','z'};
 char[] lettersByAlph = { 'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z'};
-char[] letterArray = lettersByFreq;
+char[] letterArray = lettersByAlph;
 
 //Variables for my silly implementation. You can delete this:
 char currentLetter = 'a';
+int index = 0;
 
 //You can modify anything in here. This is just a basic implementation.
 void setup()
@@ -124,6 +125,27 @@ void draw()
     rect(width/1.635-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2);
     fill(200); //text color
     text(">", width/1.58-sizeOfInputArea/2+sizeOfInputArea/2, height/1.7-sizeOfInputArea/2); //shift left text
+    
+    // 4 center buttons
+    fill(255, 0, 0); //red button
+    rect(width/2-sizeOfInputArea/4, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/4, sizeOfInputArea/4);
+    fill(0, 0, 0);
+    text("" + letterArray[index], width/2-sizeOfInputArea/8, height/2+sizeOfInputArea/8); //draw red letter
+    
+    fill(0, 255, 0); //green button
+    rect(width/2-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/4+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4);
+    fill(0, 0, 0);
+    text("" + letterArray[(index+1) % 26], width/2+sizeOfInputArea/8, height/2+sizeOfInputArea/8); //draw green letter
+    
+    fill(255, 235, 15); //yellow button
+    rect(width/2-sizeOfInputArea/4, height/2+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4);
+    fill(0, 0, 0);
+    text("" + letterArray[(index+2) % 26], width/2-sizeOfInputArea/8, sizeOfInputArea*2); //draw yellow letter
+    
+    fill(26, 255, 135); //cyan button
+    rect(width/2-sizeOfInputArea/2+sizeOfInputArea/2, height/2+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4);
+    fill(0, 0, 0);
+    text("" + letterArray[(index+3) % 26], width/2+sizeOfInputArea/8, sizeOfInputArea*2); //draw cyan letter
 
     textAlign(CENTER);
     fill(200);
@@ -146,16 +168,24 @@ void mousePressed()
 {
   if (didMouseClick(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2)) //check if click in left button
   {
-    currentLetter --;
-    if (currentLetter<'_') //wrap around to z
-      currentLetter = 'z';
+    if ((index - 4) < 0) //wrap around to z
+    {
+      index = 26 - (4-index);
+    } else
+    {
+      index -= 4;
+    }
   }
 
   if (didMouseClick(width/1.635-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2)) //check if click in right button
   {
-    currentLetter ++;
-    if (currentLetter>'z') //wrap back to space (aka underscore)
-      currentLetter = '_';
+    if ((index + 4) > 25) //wrap around to z
+    {
+      index = (index + 4) - 26;
+    } else
+    {
+      index += 4;
+    }
   }
 
   if (didMouseClick(width/1.81-sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/1.455, sizeOfInputArea/2)) //check if click occured in letter area
@@ -190,6 +220,23 @@ void mousePressed()
     
   }
   
+  // If the user clicks one of the 4 letter buttons
+  if (didMouseClick(width/2-sizeOfInputArea/4, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/4, sizeOfInputArea/4)) //check if click in red button
+  {
+      currentLetter = letterArray[index];
+  }
+  if (didMouseClick(width/2-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/4+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4)) //check if click in green button
+  {
+      currentLetter = letterArray[index+1];
+  }
+  if (didMouseClick(width/2-sizeOfInputArea/4, height/2+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4)) //check if click in yellow button
+  {
+      currentLetter = letterArray[index+2];
+  }
+  if (didMouseClick(width/2-sizeOfInputArea/2+sizeOfInputArea/2, height/2+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4)) //check if click in cyan button
+  {
+      currentLetter = letterArray[index+3];
+  }
   
 }
 
