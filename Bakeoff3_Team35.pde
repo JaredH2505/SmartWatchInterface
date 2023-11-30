@@ -121,9 +121,9 @@ void draw()
     rect(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2);
     fill(200); //text color
     text("<", width/1.85-sizeOfInputArea/2, height/1.7-sizeOfInputArea/2); //shift left text
-    fill(255, 255,0); //shift right button
+    fill(104,46,1); //shift right button
     rect(width/1.635-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2);
-    fill(200); //text color
+    fill(255, 255, 255); //text color
     text(">", width/1.58-sizeOfInputArea/2+sizeOfInputArea/2, height/1.7-sizeOfInputArea/2); //shift left text
     
     // 4 center buttons
@@ -142,7 +142,7 @@ void draw()
     fill(0, 0, 0);
     text("" + letterArray[(index+2) % 26], width/2-sizeOfInputArea/8, sizeOfInputArea*2); //draw yellow letter
     
-    fill(26, 255, 135); //cyan button
+    fill(198, 25, 200); //cyan button
     rect(width/2-sizeOfInputArea/2+sizeOfInputArea/2, height/2+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4);
     fill(0, 0, 0);
     text("" + letterArray[(index+3) % 26], width/2+sizeOfInputArea/8, sizeOfInputArea*2); //draw cyan letter
