@@ -18,6 +18,9 @@ final float sizeOfInputArea = DPIofYourDeviceScreen*1; //aka, 1.0 inches square!
 PImage watch;
 PImage finger;
 
+float screenStartX =0; 
+float screenStartY = 0;
+
 
 int baseIndex=0;
 
@@ -43,6 +46,10 @@ void setup()
   size(800, 800); //Sets the size of the app. You should modify this to your device's native size. Many phones today are 1080 wide by 1920 tall.
   textFont(createFont("Arial", 20)); //set the font to arial 24. Creating fonts is expensive, so make difference sizes once in setup, not draw
   noStroke(); //my code doesn't use any strokes
+  
+  screenStartX = width/2-sizeOfInputArea/2;
+  screenStartY = height/2-sizeOfInputArea/2;
+  
 }
 
 //You can modify anything in here. This is just a basic implementation.
@@ -90,6 +97,7 @@ void draw()
   {
     nextTrial(); //start the trials!
   }
+  
 
   if (startTime!=0)
   {
@@ -107,49 +115,50 @@ void draw()
     fill(255);
     text("NEXT > ", 650, 650); //draw next label
 
+    
     //buttons
     textAlign(RIGHT);
     fill(255, 0, 0); //space button
-    rect(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2); //draw left red button
-    fill(200); //text color
+    rect(screenStartX, screenStartY+sizeOfInputArea/2, sizeOfInputArea/3-10, sizeOfInputArea/2); //draw left red button
+    fill(0); //text color
     text("SPACE", width/1.72-sizeOfInputArea/2, height/1.7-sizeOfInputArea/2+sizeOfInputArea/2); //space text
     fill(0, 255, 0); //back button
-    rect(width/1.635-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2); //draw right green button
-    fill(200); //text color
-    text("BACK", width/1.52-sizeOfInputArea/2+sizeOfInputArea/2, height/1.7-sizeOfInputArea/2+sizeOfInputArea/2); //back text
+    rect(screenStartX+(2*sizeOfInputArea/3)+10, screenStartY+sizeOfInputArea/2, sizeOfInputArea/3-10, sizeOfInputArea/2); //draw right green button
+    fill(0); //text color
+    text("BACK", width/1.52-sizeOfInputArea/2+sizeOfInputArea/2-5, height/1.7-sizeOfInputArea/2+sizeOfInputArea/2); //back text
     fill(0, 0, 255); //shift left button
-    rect(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2);
-    fill(200); //text color
+    rect(screenStartX, screenStartY, sizeOfInputArea/3-10, sizeOfInputArea/2);
+    fill(0); //text color
     text("<", width/1.85-sizeOfInputArea/2, height/1.7-sizeOfInputArea/2); //shift left text
     fill(104,46,1); //shift right button
-    rect(width/1.635-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2);
-    fill(255, 255, 255); //text color
+    rect(screenStartX+(2*sizeOfInputArea/3)+10, screenStartY, sizeOfInputArea/3-10, sizeOfInputArea/2);
+    fill(0); //text color
     text(">", width/1.58-sizeOfInputArea/2+sizeOfInputArea/2, height/1.7-sizeOfInputArea/2); //shift left text
     
     // 4 center buttons
     fill(255, 0, 0); //red button
-    rect(width/2-sizeOfInputArea/4, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/4, sizeOfInputArea/4);
+    rect(screenStartX+sizeOfInputArea/3, screenStartY, sizeOfInputArea/3, sizeOfInputArea/4);
     fill(0, 0, 0);
-    text("" + letterArray[index], width/2-sizeOfInputArea/8, height/2+sizeOfInputArea/8); //draw red letter
+    text("" + letterArray[index], screenStartX+sizeOfInputArea/3+(sizeOfInputArea/3)/2+5, screenStartY+sizeOfInputArea/8+10); //draw red letter
     
     fill(0, 255, 0); //green button
-    rect(width/2-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/4+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4);
+    rect(screenStartX+sizeOfInputArea/3, screenStartY+sizeOfInputArea/4, sizeOfInputArea/3, sizeOfInputArea/4);
     fill(0, 0, 0);
-    text("" + letterArray[(index+1) % 26], width/2+sizeOfInputArea/8, height/2+sizeOfInputArea/8); //draw green letter
+    text("" + letterArray[(index+1) % 26], screenStartX+sizeOfInputArea/3+(sizeOfInputArea/3)/2+5, screenStartY+sizeOfInputArea/4+sizeOfInputArea/8+10); //draw green letter
     
     fill(255, 235, 15); //yellow button
-    rect(width/2-sizeOfInputArea/4, height/2+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4);
+    rect(screenStartX+sizeOfInputArea/3, screenStartY+(2*sizeOfInputArea/4), sizeOfInputArea/3, sizeOfInputArea/4);
     fill(0, 0, 0);
-    text("" + letterArray[(index+2) % 26], width/2-sizeOfInputArea/8, sizeOfInputArea*2); //draw yellow letter
+    text("" + letterArray[(index+2) % 26], screenStartX+sizeOfInputArea/3+(sizeOfInputArea/3)/2+5, screenStartY+(2*sizeOfInputArea/4)+sizeOfInputArea/8+10); //draw yellow letter
     
     fill(198, 25, 200); //cyan button
-    rect(width/2-sizeOfInputArea/2+sizeOfInputArea/2, height/2+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4);
+    rect(screenStartX+sizeOfInputArea/3, screenStartY+(3*sizeOfInputArea/4), sizeOfInputArea/3, sizeOfInputArea/4);
     fill(0, 0, 0);
-    text("" + letterArray[(index+3) % 26], width/2+sizeOfInputArea/8, sizeOfInputArea*2); //draw cyan letter
+    text("" + letterArray[(index+3) % 26], screenStartX+sizeOfInputArea/3+(sizeOfInputArea/3)/2+5, screenStartY+(3*sizeOfInputArea/4)+sizeOfInputArea/8+10); //draw cyan letter
 
-    textAlign(CENTER);
-    fill(200);
-    text("" + currentLetter, width/2, height/2-sizeOfInputArea/4); //draw current letter
+    //textAlign(CENTER);
+    //fill(200);
+    //text("" + currentLetter, width/2, height/2-sizeOfInputArea/4); //draw current letter
     
   }
  
@@ -166,7 +175,7 @@ boolean didMouseClick(float x, float y, float w, float h) //simple function to d
 //my terrible implementation you can entirely replace
 void mousePressed()
 {
-  if (didMouseClick(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2)) //check if click in left button
+  if (didMouseClick(screenStartX, screenStartY, sizeOfInputArea/3-10, sizeOfInputArea/2)) //check if click in left button
   {
     if ((index - 4) < 0) //wrap around to z
     {
@@ -177,7 +186,7 @@ void mousePressed()
     }
   }
 
-  if (didMouseClick(width/1.635-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2)) //check if click in right button
+  if (didMouseClick(screenStartX+(2*sizeOfInputArea/3)+10, screenStartY, sizeOfInputArea/3-10, sizeOfInputArea/2)) //check if click in right button
   {
     if ((index + 4) > 25) //wrap around to z
     {
@@ -188,14 +197,14 @@ void mousePressed()
     }
   }
 
-  if (didMouseClick(width/1.81-sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/1.455, sizeOfInputArea/2)) //check if click occured in letter area
-  {
+  //if (didMouseClick(width/1.81-sizeOfInputArea/2, height/2-sizeOfInputArea/2, sizeOfInputArea/1.455, sizeOfInputArea/2)) //check if click occured in letter area
+  //{
         
-    // if (currentLetter=='`' & currentTyped.length()>0) //if `, treat that as a delete command
+  //  // if (currentLetter=='`' & currentTyped.length()>0) //if `, treat that as a delete command
       
-    //else if (currentLetter!='`') //if not any of the above cases, add the current letter to the typed string
-      currentTyped+=currentLetter;
-  }
+  //  //else if (currentLetter!='`') //if not any of the above cases, add the current letter to the typed string
+  //    //currentTyped+=currentLetter;
+  //}
 
   //You are allowed to have a next button outside the 1" area
   if (didMouseClick(600, 600, 200, 200)) //check if click is in next button
@@ -205,13 +214,13 @@ void mousePressed()
   
    
   //space button implementation
-  if (didMouseClick(width/2-sizeOfInputArea/2, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2)){
+  if (didMouseClick(screenStartX, screenStartY+sizeOfInputArea/2, sizeOfInputArea/3-10, sizeOfInputArea/2)){
       currentTyped+=" ";
   }
   
   
   // backspace button implementation
-  if(didMouseClick(width/1.635-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/6, sizeOfInputArea/2)){
+  if(didMouseClick(screenStartX+(2*sizeOfInputArea/3)+10, screenStartY+sizeOfInputArea/2, sizeOfInputArea/3-10, sizeOfInputArea/2)){
     if(currentTyped.length() == 0){
     }
     else{
@@ -220,22 +229,39 @@ void mousePressed()
     
   }
   
+  
+  /*
+  // 4 center buttons
+    fill(255, 0, 0); //red button
+    rect(screenStartX+sizeOfInputArea/3, screenStartY, sizeOfInputArea/3, sizeOfInputArea/4);
+    fill(0, 255, 0); //green button
+    rect(screenStartX+sizeOfInputArea/3, screenStartY+sizeOfInputArea/4, sizeOfInputArea/3, sizeOfInputArea/4);
+    fill(255, 235, 15); //yellow button
+    rect(screenStartX+sizeOfInputArea/3, screenStartY+(2*sizeOfInputArea/4), sizeOfInputArea/3, sizeOfInputArea/4);
+    fill(198, 25, 200); //cyan button
+    rect(screenStartX+sizeOfInputArea/3, screenStartY+(3*sizeOfInputArea/4), sizeOfInputArea/3, sizeOfInputArea/4);
+  */
+  
   // If the user clicks one of the 4 letter buttons
-  if (didMouseClick(width/2-sizeOfInputArea/4, height/2-sizeOfInputArea/2+sizeOfInputArea/2, sizeOfInputArea/4, sizeOfInputArea/4)) //check if click in red button
+  if (didMouseClick(screenStartX+sizeOfInputArea/3, screenStartY, sizeOfInputArea/3, sizeOfInputArea/4)) //check if click in red button
   {
       currentLetter = letterArray[index];
+      currentTyped+=currentLetter;
   }
-  if (didMouseClick(width/2-sizeOfInputArea/2+sizeOfInputArea/2, height/2-sizeOfInputArea/4+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4)) //check if click in green button
+  if (didMouseClick(screenStartX+sizeOfInputArea/3, screenStartY+sizeOfInputArea/4, sizeOfInputArea/3, sizeOfInputArea/4)) //check if click in green button
   {
       currentLetter = letterArray[(index+1)%26];
+      currentTyped+=currentLetter;
   }
-  if (didMouseClick(width/2-sizeOfInputArea/4, height/2+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4)) //check if click in yellow button
+  if (didMouseClick(screenStartX+sizeOfInputArea/3, screenStartY+(2*sizeOfInputArea/4), sizeOfInputArea/3, sizeOfInputArea/4)) //check if click in yellow button
   {
       currentLetter = letterArray[(index+2)%26];
+      currentTyped+=currentLetter;
   }
-  if (didMouseClick(width/2-sizeOfInputArea/2+sizeOfInputArea/2, height/2+sizeOfInputArea/4, sizeOfInputArea/4, sizeOfInputArea/4)) //check if click in cyan button
+  if (didMouseClick(screenStartX+sizeOfInputArea/3, screenStartY+(3*sizeOfInputArea/4), sizeOfInputArea/3, sizeOfInputArea/4)) //check if click in cyan button
   {
       currentLetter = letterArray[(index+3)%26];
+      currentTyped+=currentLetter;
   }
   
 }
