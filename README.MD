@@ -1,0 +1,3 @@
+Smart Watch input
+==============================
+This project was an assignment to design an input method for text on a smart watch. This designed was created as a prototype in processing and then tested against other prototypes for usability and speed. As a team we iterated over a design and attempted a couple of different versions before settling on this one. One of the ideas that we tried was arranging the letters by how often that come up in English words. While this was theoretically faster people had had harder time finding the correct letters as we don’t natively have a sense of how common a letter is relative to another. This was done a part of the Human Center computing class at the University of Utah.
